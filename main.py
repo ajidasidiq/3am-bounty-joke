@@ -24,11 +24,20 @@ def validate_entry(text: str) -> str:
     return entry
 
 
+OUTPUT_PATH = Path("/output/entry.txt")
+
+
+def write_entry(line: str) -> Path:
+    """Validate the line and write it to /output/entry.txt, returning the path."""
+    entry = validate_entry(line)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(entry, encoding="utf-8")
+    return OUTPUT_PATH
+
+
 def main() -> None:
-    entry = validate_entry(LINE)
-    out_dir = Path("/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(entry, encoding="utf-8")
+    path = write_entry(LINE)
+    print(f"Wrote {len(LINE)} characters to {path}")
 
 
 if __name__ == "__main__":
